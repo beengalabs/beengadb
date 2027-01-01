@@ -1,0 +1,43 @@
+[package]
+name = "beenga-engine"
+version = "0.0.1"
+edition = "2021"
+description = "The BeengaDB engine."
+license = "Apache-2.0"
+publish = false
+
+# The library has no dependencies. The server (feature "server") uses a TLS
+# library for encrypted connections with a post-quantum hybrid key exchange,
+# and aws-lc-rs for password hashing and random numbers. Mozilla's root
+# certificates let it check the model API's certificate for ASK.
+[dependencies]
+rustls = { version = "0.23.49", optional = true }
+aws-lc-rs = { version = "1.20.0", optional = true }
+# Mozilla's root certificates, for the server's calls to the model's API (ASK).
+webpki-roots = { version = "1.0.12", optional = true }
+
+[features]
+# The encrypted log, signed heads and SHA-256 from aws-lc-rs.
+crypto = ["dep:aws-lc-rs"]
+server = ["crypto", "dep:rustls", "dep:webpki-roots"]
+
+[[bin]]
+name = "beengad"
+required-features = ["server"]
+
+# What is deployed: optimised across the whole program. About twice as long to
+# build, so tests and checks use the plain release build.
+[profile.ship]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+
+[profile.dev]
+opt-level = 1
+overflow-checks = true
+debug-assertions = true
+
+[profile.test]
+opt-level = 2
+overflow-checks = true
+debug-assertions = true

@@ -1,0 +1,438 @@
+{
+ "machine": {
+  "system": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+  "processors": 8,
+  "memory_mb": 15991,
+  "when": "2026-12-28T17:17:09+00:00",
+  "load_before": 20.30615234375,
+  "processor": "Intel(R) Xeon(R) Platinum 8280 CPU @ 2.70GHz"
+ },
+ "commits": "safe",
+ "encrypted": false,
+ "tables": 8,
+ "rows": 100000,
+ "seconds": 6,
+ "reps": 3,
+ "cache_mb": 3997,
+ "sysbench": "sysbench 1.0.20",
+ "engines": {
+  "beenga": {
+   "version": "beengad sha256 1d693f2b62eedcb0222e99269db729cfcb2a5e81f93af5f1bff95d84e028d3ca",
+   "settings": {
+    "SERVER_FLUSH": "system",
+    "SERVER_PAGE_CACHE_MB": "3997",
+    "SERVER_BIND": "127.0.0.1"
+   }
+  },
+  "postgres": {
+   "version": "postgres (PostgreSQL) 17.12 (Ubuntu 17.12-1.pgdg24.04+1)",
+   "settings": {
+    "shared_buffers": "3997MB",
+    "effective_cache_size": "11991MB",
+    "max_wal_size": "8GB",
+    "checkpoint_timeout": "15min",
+    "random_page_cost": 1.1,
+    "synchronous_commit": "on",
+    "max_connections": 1000
+   }
+  }
+ },
+ "runs": [
+  {
+   "repeat": 1,
+   "engine": "beenga",
+   "test": "oltp_read_write",
+   "threads": 8,
+   "tps": 2582.41,
+   "qps": 51648.15,
+   "avg_ms": 3.09,
+   "p99_ms": 5.0,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "beenga",
+   "test": "oltp_read_write",
+   "threads": 64,
+   "tps": 2462.31,
+   "qps": 49246.16,
+   "avg_ms": 25.89,
+   "p99_ms": 43.39,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "beenga",
+   "test": "oltp_write_only",
+   "threads": 8,
+   "tps": 9554.98,
+   "qps": 57329.85,
+   "avg_ms": 0.83,
+   "p99_ms": 1.7,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "beenga",
+   "test": "oltp_write_only",
+   "threads": 64,
+   "tps": 14049.03,
+   "qps": 84294.15,
+   "avg_ms": 4.54,
+   "p99_ms": 9.73,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "beenga",
+   "test": "oltp_update_index",
+   "threads": 8,
+   "tps": 28904.77,
+   "qps": 28904.77,
+   "avg_ms": 0.28,
+   "p99_ms": 0.54,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "beenga",
+   "test": "oltp_update_index",
+   "threads": 64,
+   "tps": 82552.18,
+   "qps": 82552.18,
+   "avg_ms": 0.77,
+   "p99_ms": 1.96,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "postgres",
+   "test": "oltp_read_write",
+   "threads": 8,
+   "tps": 2903.29,
+   "qps": 58065.82,
+   "avg_ms": 2.75,
+   "p99_ms": 4.74,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "postgres",
+   "test": "oltp_read_write",
+   "threads": 64,
+   "tps": 2849.53,
+   "qps": 57026.2,
+   "avg_ms": 22.2,
+   "p99_ms": 40.37,
+   "errors": 12
+  },
+  {
+   "repeat": 1,
+   "engine": "postgres",
+   "test": "oltp_write_only",
+   "threads": 8,
+   "tps": 9937.14,
+   "qps": 59640.84,
+   "avg_ms": 0.8,
+   "p99_ms": 1.39,
+   "errors": 27
+  },
+  {
+   "repeat": 1,
+   "engine": "postgres",
+   "test": "oltp_write_only",
+   "threads": 64,
+   "tps": 11726.41,
+   "qps": 70506.93,
+   "avg_ms": 5.41,
+   "p99_ms": 12.08,
+   "errors": 225
+  },
+  {
+   "repeat": 1,
+   "engine": "postgres",
+   "test": "oltp_update_index",
+   "threads": 8,
+   "tps": 23949.84,
+   "qps": 23949.84,
+   "avg_ms": 0.33,
+   "p99_ms": 0.59,
+   "errors": 0
+  },
+  {
+   "repeat": 1,
+   "engine": "postgres",
+   "test": "oltp_update_index",
+   "threads": 64,
+   "tps": 41544.49,
+   "qps": 41544.49,
+   "avg_ms": 1.53,
+   "p99_ms": 3.07,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "postgres",
+   "test": "oltp_read_write",
+   "threads": 8,
+   "tps": 2966.23,
+   "qps": 59324.68,
+   "avg_ms": 2.69,
+   "p99_ms": 4.57,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "postgres",
+   "test": "oltp_read_write",
+   "threads": 64,
+   "tps": 2838.2,
+   "qps": 56820.38,
+   "avg_ms": 22.34,
+   "p99_ms": 44.17,
+   "errors": 19
+  },
+  {
+   "repeat": 2,
+   "engine": "postgres",
+   "test": "oltp_write_only",
+   "threads": 8,
+   "tps": 9799.6,
+   "qps": 58812.93,
+   "avg_ms": 0.81,
+   "p99_ms": 1.37,
+   "errors": 23
+  },
+  {
+   "repeat": 2,
+   "engine": "postgres",
+   "test": "oltp_write_only",
+   "threads": 64,
+   "tps": 11806.8,
+   "qps": 70989.89,
+   "avg_ms": 5.37,
+   "p99_ms": 11.87,
+   "errors": 226
+  },
+  {
+   "repeat": 2,
+   "engine": "postgres",
+   "test": "oltp_update_index",
+   "threads": 8,
+   "tps": 23319.19,
+   "qps": 23319.19,
+   "avg_ms": 0.34,
+   "p99_ms": 0.63,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "postgres",
+   "test": "oltp_update_index",
+   "threads": 64,
+   "tps": 41501.91,
+   "qps": 41501.91,
+   "avg_ms": 1.53,
+   "p99_ms": 3.02,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "beenga",
+   "test": "oltp_read_write",
+   "threads": 8,
+   "tps": 2543.2,
+   "qps": 50864.05,
+   "avg_ms": 3.14,
+   "p99_ms": 5.28,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "beenga",
+   "test": "oltp_read_write",
+   "threads": 64,
+   "tps": 2498.6,
+   "qps": 49972.08,
+   "avg_ms": 25.51,
+   "p99_ms": 44.98,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "beenga",
+   "test": "oltp_write_only",
+   "threads": 8,
+   "tps": 9855.12,
+   "qps": 59130.74,
+   "avg_ms": 0.81,
+   "p99_ms": 1.58,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "beenga",
+   "test": "oltp_write_only",
+   "threads": 64,
+   "tps": 13886.69,
+   "qps": 83320.16,
+   "avg_ms": 4.6,
+   "p99_ms": 9.73,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "beenga",
+   "test": "oltp_update_index",
+   "threads": 8,
+   "tps": 29104.9,
+   "qps": 29104.9,
+   "avg_ms": 0.27,
+   "p99_ms": 0.53,
+   "errors": 0
+  },
+  {
+   "repeat": 2,
+   "engine": "beenga",
+   "test": "oltp_update_index",
+   "threads": 64,
+   "tps": 82341.22,
+   "qps": 82341.22,
+   "avg_ms": 0.78,
+   "p99_ms": 1.93,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "beenga",
+   "test": "oltp_read_write",
+   "threads": 8,
+   "tps": 2652.15,
+   "qps": 53043.01,
+   "avg_ms": 3.01,
+   "p99_ms": 5.0,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "beenga",
+   "test": "oltp_read_write",
+   "threads": 64,
+   "tps": 2535.4,
+   "qps": 50707.98,
+   "avg_ms": 25.14,
+   "p99_ms": 43.39,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "beenga",
+   "test": "oltp_write_only",
+   "threads": 8,
+   "tps": 9850.57,
+   "qps": 59103.4,
+   "avg_ms": 0.81,
+   "p99_ms": 1.58,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "beenga",
+   "test": "oltp_write_only",
+   "threads": 64,
+   "tps": 13973.06,
+   "qps": 83838.38,
+   "avg_ms": 4.57,
+   "p99_ms": 9.73,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "beenga",
+   "test": "oltp_update_index",
+   "threads": 8,
+   "tps": 28511.15,
+   "qps": 28511.15,
+   "avg_ms": 0.28,
+   "p99_ms": 0.51,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "beenga",
+   "test": "oltp_update_index",
+   "threads": 64,
+   "tps": 83304.49,
+   "qps": 83304.49,
+   "avg_ms": 0.77,
+   "p99_ms": 1.86,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "postgres",
+   "test": "oltp_read_write",
+   "threads": 8,
+   "tps": 2873.11,
+   "qps": 57465.14,
+   "avg_ms": 2.78,
+   "p99_ms": 4.65,
+   "errors": 1
+  },
+  {
+   "repeat": 3,
+   "engine": "postgres",
+   "test": "oltp_read_write",
+   "threads": 64,
+   "tps": 2820.13,
+   "qps": 56444.13,
+   "avg_ms": 22.48,
+   "p99_ms": 42.61,
+   "errors": 14
+  },
+  {
+   "repeat": 3,
+   "engine": "postgres",
+   "test": "oltp_write_only",
+   "threads": 8,
+   "tps": 9704.95,
+   "qps": 58250.36,
+   "avg_ms": 0.82,
+   "p99_ms": 1.39,
+   "errors": 31
+  },
+  {
+   "repeat": 3,
+   "engine": "postgres",
+   "test": "oltp_write_only",
+   "threads": 64,
+   "tps": 11707.13,
+   "qps": 70376.76,
+   "avg_ms": 5.42,
+   "p99_ms": 12.52,
+   "errors": 203
+  },
+  {
+   "repeat": 3,
+   "engine": "postgres",
+   "test": "oltp_update_index",
+   "threads": 8,
+   "tps": 23785.33,
+   "qps": 23785.33,
+   "avg_ms": 0.33,
+   "p99_ms": 0.58,
+   "errors": 0
+  },
+  {
+   "repeat": 3,
+   "engine": "postgres",
+   "test": "oltp_update_index",
+   "threads": 64,
+   "tps": 41531.42,
+   "qps": 41531.42,
+   "avg_ms": 1.52,
+   "p99_ms": 3.07,
+   "errors": 0
+  }
+ ]
+}
