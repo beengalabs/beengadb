@@ -1,6 +1,33 @@
-# BeengaDB
+<h1 align="center"><a href="https://beengadb.com"><img src="docs/pictures/banner.png" alt="BeengaDB. SQL you know. An engine built differently." width="100%"></a></h1>
 
-**A SQL database that keeps your totals ready, answers questions in plain English, and encrypts everything against tomorrow's computers.** It speaks MySQL's protocol, so the drivers and tools you have already work. One program, written in Rust, open source.
+<p align="center">
+  <a href="https://beengadb.com/new"><img src="docs/pictures/create.png" alt="Create a free database" height="50"></a>&nbsp;
+  <a href="https://beengadb.com/#ask"><img src="docs/pictures/demo.png" alt="Try the live demo" height="50"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://beengadb.com">beengadb.com</a></b> ·
+  <a href="https://beengadb.com/quickstart">Quickstart</a> ·
+  <a href="https://beengadb.com/#pricing">Pricing</a> ·
+  <a href="#try-it-in-five-minutes">Run it yourself</a> ·
+  <a href="docs/benchmarks.md">Benchmarks</a> ·
+  <a href="docs/how-it-works.md">How it works</a>
+</p>
+
+**A SQL database that keeps your totals ready, answers questions in plain English, and encrypts everything against tomorrow's computers.** It speaks MySQL's protocol, so the drivers and tools you have already work.
+
+<table>
+<tr>
+<td width="50%" valign="top"><h3>🧱 Built from scratch</h3>Storage, query planner and SQL are our own Rust code. There's no MySQL or PostgreSQL inside.</td>
+<td width="50%" valign="top"><h3>🔐 Post-quantum encryption</h3>Database files, their backups, and every connection whose driver supports it. <a href="#post-quantum-encryption">On by default</a>.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><h3>🚀 Ahead in 30 of 30</h3>More transactions a second than PostgreSQL 19 and MySQL 26.10 in <a href="#how-fast">every sysbench case we ran</a>.</td>
+<td width="50%" valign="top"><h3>💚 Open source</h3><a href="LICENSE">Apache 2.0</a>. Run it yourself, or let us <a href="https://beengadb.com">host it</a>.</td>
+</tr>
+</table>
+
+## See it
 
 ```sql
 ASK 'which 5 customers spent the most?';
@@ -9,6 +36,8 @@ SELECT SUM(amount), COUNT(*) FROM lines WHERE customers_id = 1;     -- no rows r
 
 UPDATE member SET points = points + 10 WHERE league_id = 1;         -- 100,000 rows, kept as one rule
 ```
+
+## What you get
 
 | | |
 |---|---|
@@ -27,7 +56,7 @@ UPDATE member SET points = points + 10 WHERE league_id = 1;         -- 100,000 r
 
 ## Try it in five minutes
 
-Don't want to run it yourself? [beengadb.com](https://beengadb.com) hosts it: a public beta, free up to 100 MB.
+> **Nothing to install:** [create a free database at beengadb.com](https://beengadb.com/new). It's a public beta, free up to 100 MB, and no card is needed.
 
 You need Rust, CMake, a C compiler and a MySQL client.
 
@@ -175,7 +204,17 @@ beengad --check-head data <public key> <signed head>
 
 ## How fast
 
-sysbench 1.0.20 with its own scripts, unchanged, against PostgreSQL 19.0 and MySQL 26.10.0 on one rented 16-processor server, tables in memory, 10 tests with 1, 8 and 64 clients:
+Transactions a second with 64 clients at once, every commit safe on disk:
+
+| | BeengaDB | PostgreSQL 19 | MySQL 26.10 |
+|---|---:|---:|---:|
+| Read one row | **247,256** | 175,283 | 154,233 |
+| Reads and writes mixed | **5,658** | 4,850 | 3,893 |
+| Several writes together | **22,710** | 16,624 | 9,360 |
+| Update an indexed column | **51,563** | 43,098 | 12,667 |
+| Add a row | **45,365** | 39,313 | 13,439 |
+
+That's five of the cases. All of them: sysbench 1.0.20 with its own scripts, unchanged, against PostgreSQL 19.0 and MySQL 26.10.0 on one rented 16-processor server, tables in memory, 10 tests with 1, 8 and 64 clients:
 
 | | Cases ahead of PostgreSQL | Closest case | Cases ahead of MySQL | Closest case |
 |---|---|---|---|---|
@@ -206,3 +245,5 @@ cargo test --release --features server --locked
 ## License
 
 [Apache 2.0](LICENSE). Copyright 2026 Birendra Kumar Jha. See [CONTRIBUTING.md](CONTRIBUTING.md) to help and [SECURITY.md](SECURITY.md) to report a hole.
+
+<p align="center"><br><a href="https://beengadb.com"><b>beengadb.com</b></a> · <a href="https://beengadb.com/new">Create a free database</a> · <a href="https://beengadb.com/compatibility">What works from MySQL</a> · <a href="https://beengadb.com/security">Security</a></p>
