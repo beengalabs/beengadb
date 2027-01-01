@@ -78,3 +78,12 @@ Set `autocommit` or use `BEGIN`. `ALTER TABLE` and the like commit first.
 ## JSON
 
 The `JSON` type, `->` and `->>`, and the usual functions to read, change, build and test it. Not there: `JSON_TABLE`, `JSON_SEARCH`, `JSON_OVERLAPS`, `JSON_PRETTY`, `MEMBER OF`. A JSON column can't be indexed; index a column worked out from it.
+
+## Moving from MySQL
+
+What an app written for MySQL may meet:
+
+- **Text compares by its exact letters.** `'a' = 'A'` is false, where MySQL's usual settings say true. Table and column names match in any case.
+- **Isolation is read committed.** `SET TRANSACTION ISOLATION LEVEL` is accepted and changes nothing, so an app that needs repeatable reads or serializable must not rely on it.
+- **Not built:** `WITH`, views, triggers, events, `SAVEPOINT`, `RIGHT JOIN` (swap the tables and use `LEFT JOIN`), `REPLACE`, `LOAD DATA`, `REGEXP`, full-text search, `SUM() OVER`, partitions, joins between two databases.
+- **No types** `BLOB`, `BINARY`, `VARBINARY`, `BIT`, `TIME`, `YEAR`, `SET` or spatial ones. `DECIMAL` goes to 38 digits.

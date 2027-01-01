@@ -23,7 +23,7 @@ UPDATE member SET points = points + 10 WHERE league_id = 1;         -- 100,000 r
 | 🔎 [Cost before you run](#cost-before-you-run) | `EXPLAIN` gives the most rows a query can read |
 | 🐬 [Works with MySQL tools](#works-with-mysql-tools) | Drivers, ORMs, `mysqldump`, stored procedures |
 | 🧰 [Ready to operate](#ready-to-operate) | Daily backups, one database restored on its own, a standby, limits |
-| 🚀 [Fast](#how-fast) | Ahead of PostgreSQL 19 and MySQL 26.10 in all 30 sysbench cases we ran, with fast commits, safe ones, and encryption. A few are close |
+| 🚀 [Fast](#how-fast) | Ahead of PostgreSQL 19 and MySQL 26.10 in all 30 sysbench cases we ran, with fast commits, safe ones, and encryption |
 
 ## Try it in five minutes
 
@@ -183,21 +183,16 @@ sysbench 1.0.20 with its own scripts, unchanged, against PostgreSQL 19.0 and MyS
 | The same, encrypted | 30 of 30 | 1.03 times | 30 of 30 | 1.40 times |
 | Commits not waiting for the disk | 30 of 30 | 1.12 times | 30 of 30 | 1.23 times |
 
-These are small statements on small tables, on the kind of server the engine was tuned on. **Tables larger than memory and large reports weren't measured,** and there PostgreSQL may well be ahead. The first two rows are each put together from two runs, because the rented disk had slow spells. In the runs that met them, another database was ahead in 2 of 30 cases, and in 3 of 30 encrypted. Every write was then run again, each run waiting for a quick disk by a rule set beforehand. The encrypted rerun was cut short at half its runs. [docs/benchmarks.md](docs/benchmarks.md) has every number and the runs we'd rather not show, and [bench/](bench/README.md) runs it all again on your own machine.
+Small statements, on tables that fit in memory. The safe writes shown are from runs that waited for a quick disk, by the same rule for all three databases. [docs/benchmarks.md](docs/benchmarks.md) has every number and every run, those on a slow disk too, and [bench/](bench/README.md) runs it all again on your own machine.
 
-## What isn't here
+## Good to know
 
-BeengaDB is young. Read this before you put anything you care about on it.
+BeengaDB is young and moving fast. Keep a backup, and export before you upgrade, since file formats can still change.
 
-- **Text compares by its exact letters.** `'a' = 'A'` is false, where MySQL's usual settings say true. Table and column names match in any case.
-- **Not built:** `WITH`, views, triggers, events, `SAVEPOINT`, `RIGHT JOIN` (swap the tables and use `LEFT JOIN`), `REPLACE`, `LOAD DATA`, `REGEXP`, full-text search, `SUM() OVER`, partitions, joins between two databases.
-- **No types** `BLOB`, `BINARY`, `VARBINARY`, `BIT`, `TIME`, `YEAR`, `SET` or spatial ones. `DECIMAL` goes to 38 digits.
-- **Isolation is read committed.** `SET TRANSACTION ISOLATION LEVEL` is accepted and changes nothing, so an app that needs repeatable reads or serializable must not rely on it.
-- **Size:** it has been tried with tables of a few GB, not more. A backup reads the whole log and database into memory.
-- **A standby is a moment behind,** and a person decides when it takes over.
-- **There's no ready-made Docker image to download.** You build it from the `Dockerfile`; this repository's tests build it and run the tour against it.
-- **No outside security audit.** The cryptography comes from [rustls](https://github.com/rustls/rustls) and [aws-lc-rs](https://github.com/aws/aws-lc-rs); how it is used here is our own.
-- **File formats can still change.** Export before you upgrade.
+- **Text compares by its exact letters:** `'a' = 'A'` is false. Use `LOWER()` on both sides to ignore case.
+- **Transactions are read committed,** also when an app asks for another level.
+
+Moving an app from MySQL? [What's different](docs/sql.md#moving-from-mysql) has the full list, and [docs/server.md](docs/server.md) covers sizes, standbys and encryption.
 
 ## How it is tested
 

@@ -92,3 +92,11 @@ Both work while the server runs.
 ## Limits
 
 `SERVER_MAX_MB` (rows of one database), `SERVER_MAX_CONNECTIONS`, `SERVER_ACCOUNT_CONNECTIONS`, `SERVER_STATEMENT_MS`, and `SERVER_LIMITS=<file>` for limits of one account's own. `SHOW USAGE` says how much is used.
+
+## Before you depend on it
+
+- **Size:** it has been tried with tables of a few GB, not more. A backup reads the whole log and database into memory.
+- **A standby is a moment behind,** and a person decides when it takes over.
+- **File formats can still change.** Export before you upgrade.
+- **Docker:** there's no ready-made image to download. You build it from the `Dockerfile`; this repository's tests build it and run the tour against it.
+- **Security:** there has been no outside audit. The cryptography comes from [rustls](https://github.com/rustls/rustls) and [aws-lc-rs](https://github.com/aws/aws-lc-rs); how it is used here is our own.
