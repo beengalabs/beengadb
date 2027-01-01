@@ -27,6 +27,8 @@ UPDATE member SET points = points + 10 WHERE league_id = 1;         -- 100,000 r
 
 ## Try it in five minutes
 
+Don't want to run it yourself? [beengadb.com](https://beengadb.com) hosts it: a public beta, free up to 100 MB.
+
 You need Rust, CMake, a C compiler and a MySQL client.
 
 ```
